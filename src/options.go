@@ -1045,6 +1045,8 @@ func parseKeyChords(str string, message string) (map[tui.Event]string, []tui.Eve
 			list = append(list, evt)
 		case "backspace", "bspace", "bs":
 			add(tui.Backspace)
+		case "shift-space":
+			add(tui.ShiftSpace)
 		case "ctrl-space":
 			add(tui.CtrlSpace)
 		case "ctrl-^", "ctrl-6":

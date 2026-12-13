@@ -680,6 +680,11 @@ func (r *LightRenderer) setCancel(f func()) {
 // sequences it does not recognize are dropped there, unless they could be an
 // ALT key followed by typed text.
 func (r *LightRenderer) escSequence(sz *int) Event {
+	// Kitty's disambiguated Shift+Space key (CSI 32;2u).
+	if bytes.HasPrefix(r.buffer, []byte("[32;2u")) {
+		*sz = 7
+		return Event{ShiftSpace, 0, nil}
+	}
 	ev := r.parseEscSequence(sz)
 	if len(r.buffer) < 3 || !csiIntroducer(r.buffer[1]) {
 		return ev

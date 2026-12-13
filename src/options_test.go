@@ -167,6 +167,14 @@ func TestParseKeys(t *testing.T) {
 	checkEvent(tui.CtrlAltKey('m'), "ALT-enter")
 	checkEvent(tui.AltKey(' '), "alt-SPACE")
 
+	pairs, _, _ = parseKeyChords("space,shift-space,ctrl-space", "")
+	if len(pairs) != 3 {
+		t.Fatalf("expected three distinct Space modifiers, got %d", len(pairs))
+	}
+	checkEvent(tui.Key(' '), "space")
+	check(tui.ShiftSpace, "shift-space")
+	check(tui.CtrlSpace, "ctrl-space")
+
 	// Synonyms
 	pairs, _, _ = parseKeyChords("enter,Return,space,tab,btab,esc,up,down,left,right", "")
 	if len(pairs) != 9 {

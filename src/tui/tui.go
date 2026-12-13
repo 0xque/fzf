@@ -196,6 +196,7 @@ const (
 	CtrlAltShiftDelete
 	CtrlAltShiftPageUp
 	CtrlAltShiftPageDown
+	ShiftSpace
 
 	Mouse
 	DoubleClick
